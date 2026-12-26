@@ -40,13 +40,13 @@
 - 转换工具与方式：`ModDev\convert_music_to_mp3.py`（依赖 `pip install lameenc`，校验时长用 `mutagen`，均为轻量 Python 包，无需 ffmpeg）。用法：`python convert_music_to_mp3.py --dir "BepInEx/plugins/TruePantheonMusic/Music" --bitrate 320`（`--keep-wav` 保留原文件）。
 - 兼容性说明：MP3 加载走 `UnityWebRequestMultimedia.GetAudioClip(url, AudioType.MPEG)`，整段解码进内存后由 `AudioSource.loop` 循环；不同声部 MP3 内容不同，`MusicKey` 仍按文件路径区分，衔接规则不受影响。MP3 编码器自带帧延迟（约 0.05s），循环点无感。
 
-## 一键安装与卸载（install.bat / uninstall.bat）
+## 一键安装与卸载（install.bat）
 
 本模组附带类似「织忆圣所」的一键安装脚本，采用「纯批处理外壳 + 内嵌脚本内核」的自包含单文件 `.bat` 结构（不依赖额外携带其他脚本文件，Windows 双击即用）。
 
 ### 摆放位置（两种都支持，批处理会自动识别）
 1. **直接和模组文件放在一起**：`install.bat` 与 `TruePantheonMusic.dll`、`Music\`、`music_config.json` 在同一目录（例如已经在游戏的 `BepInEx\plugins\TruePantheonMusic\` 里）。此时双击会自动识别它所在的游戏目录并原地更新。
-2. **压缩包根目录**（和织忆圣所压缩包一致）：根目录放 `install.bat` / `uninstall.bat`，模组文件在 `BepInEx\plugins\TruePantheonMusic\` 下，脚本自动找到该子目录作为安装来源。
+2. **压缩包根目录**（和织忆圣所压缩包一致）：根目录放 `install.bat`，模组文件在 `BepInEx\plugins\TruePantheonMusic\` 下，脚本自动找到该子目录作为安装来源。
 
 ### 使用方法与安装流程
 - **先完整解压压缩包**到一个普通文件夹，再双击 `install.bat`（不要直接在压缩软件预览窗口里双击）。
@@ -57,7 +57,7 @@
   4. 计划确认后才开始写入：先把模组复制到游戏盘暂存区并**逐文件核对 SHA-256**，再把旧的 `BepInEx\plugins\TruePantheonMusic` **整目录挪到备份** `BepInEx\TruePantheonMusic-backup\<时间>\old-TruePantheonMusic`、新目录原子换入；中途失败自动回滚旧目录。旧版残留的 `.wav` 等过期文件不会混进新版。发现 `plugins` 其他位置有散落的 `TruePantheonMusic.dll` 重复副本时，询问后挪入备份（不直接硬删）。
   5. 若游戏内已有不同的 `music_config.json`，会询问是用安装包的覆盖还是保留现有配置（旧文件无论如何都留在备份里）；开关存档 `BepInEx\config\TruePantheonMusic.json` 永不被改动。
   6. 结束后给出明确的`【安装成功】`或`【安装失败】/【操作失败】`结论与退出码（0=成功、1=失败、2=取消），完整日志写入游戏目录 `BepInEx\TruePantheonMusic-install.log`。
-- **卸载**：双击同目录的 `uninstall.bat`（等价于给 `install.bat` 传卸载参数），把插件文件夹从 `plugins` 移出到备份目录，保留开关存档，不动存档、BepInEx 和其他模组。
+- **卸载**（无需单独的卸载 bat）：退出游戏后，在 `install.bat` 所在文件夹空白处按住 Shift 右键 →「在此处打开终端 / PowerShell / 命令窗口」，执行 `.\install.bat -Uninstall`（CMD 窗口也可直接输入 `install.bat -Uninstall`）。卸载逻辑内置在 `install.bat` 中，会把插件文件夹从 `plugins` 移出到备份目录，保留开关存档，不动存档、BepInEx 和其他模组；也可以直接手动删除游戏目录下的 `BepInEx\plugins\TruePantheonMusic` 文件夹。
 - **可选命令行参数**：`-GameDir "游戏路径"` 指定游戏目录；`-Yes` 非交互全部确认（默认用安装包配置覆盖）；`-KeepConfig` 保留游戏内现有 `music_config.json`；`-NoDownload` 禁止联网下载 BepInEx；`-NoPause` 结束后不停留窗口（供脚本调用）。
 - 提示：`.bat` 放在 `BepInEx\plugins\TruePantheonMusic\` 里不会被模组加载器当成插件加载（它只加载 `.dll`）。目标游戏开着时请先退出游戏再安装。
 
