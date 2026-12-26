@@ -1,0 +1,520 @@
+{
+  "$comment_1": "真正的万神殿音乐（TruePantheonMusic）配置 v0.2.5。游戏内『选项 → 声音 → 真正的万神殿音乐』默认开启（可在该菜单或 BepInEx/config/TruePantheonMusic.json 关闭）。",
+  "$comment_2": "Tracks 的 file 指向本插件 Music 目录下真实文件名（全部为 320kbps MP3，由原 WAV 无损转换而来，扩展名仅由 .wav 改为 .mp3，文件名不变）。表格 E 列『众神与荣耀A/B』对应实际文件『众神的荣誉A/B.mp3』，曲目键取文件名；『阴魂不散的敌人』系列按声部组合拆为 5 个曲目键（主声部 / 主声部+人声部 / 主声部+人声部+鼓声部 / 人声部+鼓声部 / 全声部），与目录内 .mp3 同名。",
+  "$comment_3": "playOnEnter: true = 刚进 Boss 房未开战即播（同曲延续规则生效）；false = 等 Boss 开打再播（即便与上一场同曲也先停再等开打）。useOriginal=true（或 track 留空）= 本场交还原版/织忆圣所音乐。",
+  "$comment_4": "PantheonOverrides 配置了 p1~p4（各 12 场）与 p5（48 场），按殿内出场序号匹配；Bosses 留空、DefaultBossTrack 留空，因此单挑及未列出的场次保持原版/织忆圣所音乐，互不串扰。",
+  "$comment_5_双阶段说明": "黑寡妇(p1第10场 widow) 与原初罪者(p3第10场 first_sinner)：一阶段进房即播『众神的荣誉A』；Boss FSM(Control) 进入假死转阶段状态 Death Stagger F 时正常停止一阶段音乐并静音过渡；进入二阶段音乐起点（黑寡妇 Rage Scream 2 / 原初罪者 P2 Roar）时从头播放二阶段曲『愤怒的众神』。若转阶段中二阶段音频缺失则交还原版音乐。",
+  "$comment_6_休息房说明": "ContinueThroughRestRooms 默认 false：进休息点/长椅(ToRest/Rest)停止专属曲并恢复场景背景乐；playOnEnter=false 严格等进入 Boss 房(State==Fight)后开打才播，加载期信号忽略。",
+  "Settings": {
+    "ContinueThroughRestRooms": false,
+    "DefaultBossTrack": "",
+    "DefaultBossPlayOnEnter": true,
+    "MasterTrackVolume": 1.0
+  },
+  "Tracks": {
+    "众神的荣誉A": {
+      "file": "众神的荣誉A.mp3",
+      "loop": true,
+      "volume": 1.0
+    },
+    "众神的荣誉B": {
+      "file": "众神的荣誉B.mp3",
+      "loop": true,
+      "volume": 1.0
+    },
+    "愤怒的众神": {
+      "file": "愤怒的众神.mp3",
+      "loop": true,
+      "volume": 1.0
+    },
+    "阴魂不散的敌人主声部": {
+      "file": "阴魂不散的敌人主声部.mp3",
+      "loop": true,
+      "volume": 1.0
+    },
+    "阴魂不散的敌人主声部+人声部": {
+      "file": "阴魂不散的敌人主声部+人声部.mp3",
+      "loop": true,
+      "volume": 1.0
+    },
+    "阴魂不散的敌人主声部+人声部+鼓声部": {
+      "file": "阴魂不散的敌人主声部+人声部+鼓声部.mp3",
+      "loop": true,
+      "volume": 1.0
+    },
+    "阴魂不散的敌人人声部+鼓声部": {
+      "file": "阴魂不散的敌人人声部+鼓声部.mp3",
+      "loop": true,
+      "volume": 1.0
+    },
+    "阴魂不散的敌人全声部": {
+      "file": "阴魂不散的敌人全声部.mp3",
+      "loop": true,
+      "volume": 1.0
+    }
+  },
+  "Bosses": {},
+  "PantheonOverrides": {
+    "p1": {
+      "1": {
+        "track": "众神的荣誉A",
+        "playOnEnter": true
+      },
+      "2": {
+        "track": "众神的荣誉A",
+        "playOnEnter": true
+      },
+      "3": {
+        "track": "愤怒的众神",
+        "playOnEnter": true
+      },
+      "4": {
+        "track": "众神的荣誉A",
+        "playOnEnter": true
+      },
+      "5": {
+        "track": "",
+        "playOnEnter": false,
+        "useOriginal": true
+      },
+      "6": {
+        "track": "愤怒的众神",
+        "playOnEnter": true
+      },
+      "7": {
+        "track": "众神的荣誉A",
+        "playOnEnter": true
+      },
+      "8": {
+        "track": "众神的荣誉A",
+        "playOnEnter": true
+      },
+      "9": {
+        "track": "阴魂不散的敌人主声部+人声部",
+        "playOnEnter": true
+      },
+      "10": {
+        "track": "众神的荣誉A",
+        "playOnEnter": true,
+        "phases": [
+          {
+            "track": "众神的荣誉A",
+            "playOnEnter": true
+          },
+          {
+            "track": "愤怒的众神",
+            "playOnEnter": false
+          }
+        ]
+      },
+      "11": {
+        "track": "阴魂不散的敌人人声部+鼓声部",
+        "playOnEnter": true
+      },
+      "12": {
+        "track": "愤怒的众神",
+        "playOnEnter": true
+      }
+    },
+    "p2": {
+      "1": {
+        "track": "众神的荣誉A",
+        "playOnEnter": false
+      },
+      "2": {
+        "track": "",
+        "playOnEnter": false,
+        "useOriginal": true
+      },
+      "3": {
+        "track": "众神的荣誉B",
+        "playOnEnter": false
+      },
+      "4": {
+        "track": "众神的荣誉A",
+        "playOnEnter": false
+      },
+      "5": {
+        "track": "众神的荣誉A",
+        "playOnEnter": true
+      },
+      "6": {
+        "track": "众神的荣誉B",
+        "playOnEnter": true
+      },
+      "7": {
+        "track": "阴魂不散的敌人全声部",
+        "playOnEnter": true
+      },
+      "8": {
+        "track": "众神的荣誉A",
+        "playOnEnter": true
+      },
+      "9": {
+        "track": "愤怒的众神",
+        "playOnEnter": true
+      },
+      "10": {
+        "track": "愤怒的众神",
+        "playOnEnter": true
+      },
+      "11": {
+        "track": "",
+        "playOnEnter": false,
+        "useOriginal": true
+      },
+      "12": {
+        "track": "众神的荣誉A",
+        "playOnEnter": true
+      }
+    },
+    "p3": {
+      "1": {
+        "track": "众神的荣誉A",
+        "playOnEnter": true
+      },
+      "2": {
+        "track": "众神的荣誉A",
+        "playOnEnter": true
+      },
+      "3": {
+        "track": "愤怒的众神",
+        "playOnEnter": true
+      },
+      "4": {
+        "track": "",
+        "playOnEnter": false,
+        "useOriginal": true
+      },
+      "5": {
+        "track": "阴魂不散的敌人主声部+人声部",
+        "playOnEnter": false
+      },
+      "6": {
+        "track": "众神的荣誉A",
+        "playOnEnter": true
+      },
+      "7": {
+        "track": "阴魂不散的敌人主声部+人声部+鼓声部",
+        "playOnEnter": true
+      },
+      "8": {
+        "track": "众神的荣誉A",
+        "playOnEnter": true
+      },
+      "9": {
+        "track": "众神的荣誉A",
+        "playOnEnter": true
+      },
+      "10": {
+        "track": "众神的荣誉A",
+        "playOnEnter": true,
+        "phases": [
+          {
+            "track": "众神的荣誉A",
+            "playOnEnter": true
+          },
+          {
+            "track": "愤怒的众神",
+            "playOnEnter": false
+          }
+        ]
+      },
+      "11": {
+        "track": "",
+        "playOnEnter": false,
+        "useOriginal": true
+      },
+      "12": {
+        "track": "",
+        "playOnEnter": false,
+        "useOriginal": true
+      }
+    },
+    "p4": {
+      "1": {
+        "track": "众神的荣誉A",
+        "playOnEnter": true
+      },
+      "2": {
+        "track": "阴魂不散的敌人主声部",
+        "playOnEnter": true
+      },
+      "3": {
+        "track": "众神的荣誉B",
+        "playOnEnter": false
+      },
+      "4": {
+        "track": "阴魂不散的敌人主声部+人声部",
+        "playOnEnter": false
+      },
+      "5": {
+        "track": "众神的荣誉A",
+        "playOnEnter": true
+      },
+      "6": {
+        "track": "",
+        "playOnEnter": false,
+        "useOriginal": true
+      },
+      "7": {
+        "track": "",
+        "playOnEnter": false,
+        "useOriginal": true
+      },
+      "8": {
+        "track": "",
+        "playOnEnter": false,
+        "useOriginal": true
+      },
+      "9": {
+        "track": "",
+        "playOnEnter": false,
+        "useOriginal": true
+      },
+      "10": {
+        "track": "",
+        "playOnEnter": false,
+        "useOriginal": true
+      },
+      "11": {
+        "track": "",
+        "playOnEnter": false,
+        "useOriginal": true
+      },
+      "12": {
+        "track": "",
+        "playOnEnter": false,
+        "useOriginal": true
+      }
+    },
+    "p5": {
+      "1": {
+        "track": "众神的荣誉A",
+        "playOnEnter": true
+      },
+      "2": {
+        "track": "众神的荣誉A",
+        "playOnEnter": true
+      },
+      "3": {
+        "track": "愤怒的众神",
+        "playOnEnter": true
+      },
+      "4": {
+        "track": "众神的荣誉A",
+        "playOnEnter": false
+      },
+      "5": {
+        "track": "",
+        "playOnEnter": false,
+        "useOriginal": true
+      },
+      "6": {
+        "track": "愤怒的众神",
+        "playOnEnter": true
+      },
+      "7": {
+        "track": "愤怒的众神",
+        "playOnEnter": true
+      },
+      "8": {
+        "track": "",
+        "playOnEnter": false,
+        "useOriginal": true
+      },
+      "9": {
+        "track": "阴魂不散的敌人主声部+人声部",
+        "playOnEnter": false
+      },
+      "10": {
+        "track": "众神的荣誉A",
+        "playOnEnter": true,
+        "phases": [
+          {
+            "track": "众神的荣誉A",
+            "playOnEnter": true
+          },
+          {
+            "track": "愤怒的众神",
+            "playOnEnter": false
+          }
+        ]
+      },
+      "11": {
+        "track": "阴魂不散的敌人人声部+鼓声部",
+        "playOnEnter": false
+      },
+      "12": {
+        "track": "愤怒的众神",
+        "playOnEnter": true
+      },
+      "13": {
+        "track": "众神的荣誉A",
+        "playOnEnter": false
+      },
+      "14": {
+        "track": "",
+        "playOnEnter": false,
+        "useOriginal": true
+      },
+      "15": {
+        "track": "众神的荣誉B",
+        "playOnEnter": false
+      },
+      "16": {
+        "track": "众神的荣誉A",
+        "playOnEnter": true
+      },
+      "17": {
+        "track": "众神的荣誉A",
+        "playOnEnter": true
+      },
+      "18": {
+        "track": "众神的荣誉B",
+        "playOnEnter": true
+      },
+      "19": {
+        "track": "阴魂不散的敌人全声部",
+        "playOnEnter": true
+      },
+      "20": {
+        "track": "众神的荣誉A",
+        "playOnEnter": true
+      },
+      "21": {
+        "track": "愤怒的众神",
+        "playOnEnter": true
+      },
+      "22": {
+        "track": "愤怒的众神",
+        "playOnEnter": true
+      },
+      "23": {
+        "track": "",
+        "playOnEnter": false,
+        "useOriginal": true
+      },
+      "24": {
+        "track": "众神的荣誉A",
+        "playOnEnter": true
+      },
+      "25": {
+        "track": "众神的荣誉A",
+        "playOnEnter": true
+      },
+      "26": {
+        "track": "众神的荣誉A",
+        "playOnEnter": true
+      },
+      "27": {
+        "track": "愤怒的众神",
+        "playOnEnter": true
+      },
+      "28": {
+        "track": "",
+        "playOnEnter": false,
+        "useOriginal": true
+      },
+      "29": {
+        "track": "阴魂不散的敌人主声部+人声部",
+        "playOnEnter": true
+      },
+      "30": {
+        "track": "众神的荣誉A",
+        "playOnEnter": false
+      },
+      "31": {
+        "track": "阴魂不散的敌人主声部+人声部+鼓声部",
+        "playOnEnter": true
+      },
+      "32": {
+        "track": "众神的荣誉A",
+        "playOnEnter": true
+      },
+      "33": {
+        "track": "众神的荣誉A",
+        "playOnEnter": true
+      },
+      "34": {
+        "track": "众神的荣誉A",
+        "playOnEnter": true,
+        "phases": [
+          {
+            "track": "众神的荣誉A",
+            "playOnEnter": true
+          },
+          {
+            "track": "愤怒的众神",
+            "playOnEnter": false
+          }
+        ]
+      },
+      "35": {
+        "track": "",
+        "playOnEnter": false,
+        "useOriginal": true
+      },
+      "36": {
+        "track": "",
+        "playOnEnter": false,
+        "useOriginal": true
+      },
+      "37": {
+        "track": "众神的荣誉A",
+        "playOnEnter": true
+      },
+      "38": {
+        "track": "阴魂不散的敌人主声部",
+        "playOnEnter": true
+      },
+      "39": {
+        "track": "众神的荣誉B",
+        "playOnEnter": false
+      },
+      "40": {
+        "track": "阴魂不散的敌人主声部+人声部",
+        "playOnEnter": true
+      },
+      "41": {
+        "track": "众神的荣誉A",
+        "playOnEnter": true
+      },
+      "42": {
+        "track": "",
+        "playOnEnter": false,
+        "useOriginal": true
+      },
+      "43": {
+        "track": "",
+        "playOnEnter": false,
+        "useOriginal": true
+      },
+      "44": {
+        "track": "",
+        "playOnEnter": false,
+        "useOriginal": true
+      },
+      "45": {
+        "track": "",
+        "playOnEnter": false,
+        "useOriginal": true
+      },
+      "46": {
+        "track": "",
+        "playOnEnter": false,
+        "useOriginal": true
+      },
+      "47": {
+        "track": "",
+        "playOnEnter": false,
+        "useOriginal": true
+      },
+      "48": {
+        "track": "",
+        "playOnEnter": false,
+        "useOriginal": true
+      }
+    }
+  }
+}
