@@ -11,7 +11,7 @@
 
 ## 当前已配置的 1P~5P 音乐（来自 Excel《织忆圣所_万神殿Boss顺序》）
 - 按 `PantheonOverrides` 中的 `p1`~`p4`（殿内序号 `"1"`~`"12"`）与 `p5`（殿内序号 `"1"`~`"48"`）逐场配置；`Bosses` 留空、`DefaultBossTrack` 留空，因此 **单挑及未列出的场次保持原版/织忆圣所音乐**，不会与各神殿串音；同一 BossId 在不同神殿（如 p1 与 p5）按“殿 ID + 殿内序号”独立取配置。
-- p5 特殊规则点：第 1/3/6 场为特殊变体（`moss_mother_duo` / `skull_tyrant_invasion` / `savage_beastfly_2`）；第 8 场荒沼翼主（`moorwing`）表格音乐列为空白，已按交还原版音乐录入（`useOriginal: true`）；双阶段场次为第 10 场黑寡妇与第 34 场原初罪者。
+- p5 特殊规则点：第 1/3/6 场为特殊变体（`moss_mother_duo` / `skull_tyrant_invasion` / `savage_beastfly_2`）；第 8 场荒沼翼主（`moorwing`）原表格音乐列空白，现按要求改为播放「众神与荣耀A」（曲目键 `众神的荣誉A`，F 列空白按开打才播 `playOnEnter: false`）；双阶段场次为第 10 场黑寡妇与第 34 场原初罪者。
 - 曲目库（`Tracks`，`Music\` 目录下真实文件）：
   - `众神的荣誉A` → `众神的荣誉A.mp3`（表格 E 列写作“众神与荣耀A”，对应同一文件）
   - `众神的荣誉B` → `众神的荣誉B.mp3`（表格 E 列“众神与荣耀B”）
